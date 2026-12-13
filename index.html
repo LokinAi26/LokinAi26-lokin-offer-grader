@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>LOKIN Offer Grader — Free Driver Tool</title>
+<title>LOKIN Legal Method — Offer Grader v2</title>
 <style>
   :root{
     --green:#8FE44E; --bg:#0a0a0a; --card:#141414; --card2:#1b1b1b;
@@ -121,14 +121,22 @@
   .empty{color:var(--muted); font-size:14px; text-align:center; padding:14px 0;}
   .fine{font-size:12px; color:var(--muted); line-height:1.6;}
   .fine b{color:var(--text);}
+  #timerBar{height:10px;background:var(--card2);border-radius:6px;overflow:hidden;margin-top:14px;display:none;}
+  #timerFill{height:100%;background:var(--green);width:100%;transition:width 1s linear;}
+  #timerText{font-size:12px;color:var(--muted);margin-top:6px;display:none;font-weight:700;letter-spacing:1px;}
+  .pacebar{height:12px;background:var(--card2);border-radius:6px;overflow:hidden;margin:10px 0;}
+  .pacefill{height:100%;background:var(--green);width:0%;}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13px;}
+  table.cmp td,table.cmp th{border:1px solid var(--border);padding:8px;text-align:left;vertical-align:top;}
+  table.cmp th{color:var(--muted);letter-spacing:1px;font-size:11px;}
   footer{text-align:center; padding:10px 20px 0; font-size:11px; color:var(--muted); letter-spacing:1px;}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="lock">L</div><h1><span class="lokin">LOKIN</span> OFFER GRADER</h1></div>
+  <div class="brand"><div class="lock">L</div><h1><span class="lokin">LOKIN</span> LEGAL METHOD</h1></div>
   <p class="tagline">LOCK IN. LEVEL UP.</p>
-  <p class="sub">Free driver tool · one file · no login · nothing leaves your phone</p>
+  <p class="sub">The legal answer to "Method 101" · no login · nothing leaves your phone · you tap accept/decline, always</p>
 </header>
 
 <div class="tabs">
@@ -152,8 +160,22 @@
         <option value="">—</option><option>DoorDash</option><option>Uber Eats</option>
         <option>Instacart</option><option>Spark</option><option>Shipt</option><option>Other</option>
       </select>
+      <details class="settings">
+        <summary>STACKED / ADD-ON OFFER? (TAP TO ADD)</summary>
+        <div class="row">
+          <div><label for="addPayout">ADD-ON PAYOUT ($)</label><input id="addPayout" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
+          <div><label for="addMiles">ADD-ON MILES</label><input id="addMiles" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <div><label for="addMinutes">ADD-ON MIN</label><input id="addMinutes" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+        </div>
+        <p class="fine">Dasher stacked the offer? Put the base offer above and the add-on here — LOKIN grades the combined total, the way you'd actually run it.</p>
+      </details>
+      <label style="display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--text);">
+        <input type="checkbox" id="voiceOn" checked style="width:22px;height:22px;min-height:22px;"> SPEAK THE VERDICT (hands-free)
+      </label>
       <button class="btn" onclick="gradeOffer()">GRADE IT</button>
       <div id="resultCard"></div>
+      <div id="timerBar"><div id="timerFill"></div></div>
+      <p id="timerText"></p>
       <details class="settings">
         <summary>YOUR NUMBERS (TAP TO ADJUST)</summary>
         <label for="setCost">DRIVING COST ($ / MILE)</label>
@@ -184,6 +206,30 @@
       <button class="btn" onclick="runBattle()">RUN BATTLE</button>
     </section>
   </div>
+
+  <section class="panel">
+    <h2>SHIFT PACE — YOUR $2,108 CHECK</h2>
+    <p class="fine">Method 101 flexed $2,108.62 in 46 hrs 44 min active. That's <b>$45.12/active hr</b> in Chicago. Put in your week and see your real pace — no screenshot games.</p>
+    <div class="row">
+      <div><label for="wkEarn">THIS WEEK ($)</label><input id="wkEarn" type="number" inputmode="decimal" min="0" step="0.01" placeholder="850.00"></div>
+      <div><label for="wkHrs">ACTIVE HOURS</label><input id="wkHrs" type="number" inputmode="decimal" min="0" step="0.1" placeholder="28"></div>
+      <div><label for="wkGoal">GOAL ($)</label><input id="wkGoal" type="number" inputmode="decimal" min="0" step="1" placeholder="1000"></div>
+    </div>
+    <button class="btn ghost" onclick="calcPace()">CHECK MY PACE</button>
+    <div id="paceOut"></div>
+  </section>
+
+  <section class="panel">
+    <h2>LEGAL METHOD vs METHOD 101</h2>
+    <table class="cmp">
+      <tr><th></th><th>METHOD 101 (TIKTOK)</th><th>LOKIN LEGAL METHOD</th></tr>
+      <tr><td><b>How it reads offers</b></td><td>Phone mirrored to PC, Claude overlay</td><td>Screenshot <i>you</i> take → on-device OCR (iOS Shortcut) or 3 quick taps</td></tr>
+      <tr><td><b>Who decides</b></td><td>Filter/auto-screening interacts with Dasher</td><td>LOKIN advises + speaks the verdict. <b>You</b> tap accept/decline in Dasher</td></tr>
+      <tr><td><b>Account risk</b></td><td>Prohibited automation / third-party interference — deactivation risk</td><td>No interception, no overlay, no auto-accept, no GPS spoofing, no API abuse</td></tr>
+      <tr><td><b>Speed</b></td><td>Desktop-bound</td><td>Built for the 40-second offer window: Back Tap → verdict in seconds, spoken out loud</td></tr>
+      <tr><td><b>Data</b></td><td>Unknown where your screen goes</td><td>Math runs on your phone. Nothing leaves the device in this tool</td></tr>
+    </table>
+  </section>
 
   <section class="panel">
     <h2>HOW VERDICTS WORK</h2>
@@ -279,13 +325,17 @@ function gradeOffer(){
     alert("Enter payout, miles, and minutes (miles and minutes must be above zero).");
     return;
   }
-  const r = analyze(payout, miles, minutes);
+  const aP = num(document.getElementById("addPayout").value, 0),
+        aM = num(document.getElementById("addMiles").value, 0),
+        aT = num(document.getElementById("addMinutes").value, 0);
+  const tPayout = payout + aP, tMiles = miles + aM, tMinutes = minutes + aT;
+  const r = analyze(tPayout, tMiles, tMinutes);
   const platform = document.getElementById("platform").value;
   const card = document.getElementById("resultCard");
   card.className = "show " + r.cls;
   card.innerHTML =
     '<p class="verdict">' + r.verdict + '</p>' +
-    '<p class="verdict-sub">' + money(payout) + ' · ' + miles + ' mi · ' + minutes + ' min' + (platform ? ' · ' + platform : '') + '</p>' +
+    '<p class="verdict-sub">' + money(tPayout) + ' · ' + tMiles + ' mi · ' + tMinutes + ' min' + (aP > 0 ? ' (incl. add-on)' : '') + (platform ? ' · ' + platform : '') + '</p>' +
     '<div class="stats">' +
       stat("GROSS $/HR", money(r.grossHr), clsFor(r.grossHr, S.target)) +
       stat("NET $/HR", money(r.netHr), clsFor(r.netHr, S.target)) +
@@ -294,9 +344,11 @@ function gradeOffer(){
     '</div>' +
     '<ul class="reasons">' + r.reasons.map(x => "<li>" + x + "</li>").join("") + '</ul>' +
     '<button class="btn ghost small" onclick="copyGrade()">COPY RESULT</button>';
-  card.dataset.summary = "LOKIN Offer Grader: " + money(payout) + " / " + miles + " mi / " + minutes + " min → " +
+  card.dataset.summary = "LOKIN Legal Method: " + money(tPayout) + " / " + tMiles + " mi / " + tMinutes + " min → " +
     money(r.grossHr) + "/hr gross, " + money(r.netHr) + "/hr net — VERDICT: " + r.verdict;
-  pushHistory({ payout, miles, minutes, platform, verdict: r.verdict, cls: r.cls, ts: Date.now() });
+  pushHistory({ payout: tPayout, miles: tMiles, minutes: tMinutes, platform, verdict: r.verdict, cls: r.cls, ts: Date.now() });
+  speakVerdict(r.verdict + ". " + money(tPayout) + ", " + tMiles + " miles. " + money(r.netHr) + " an hour net, " + money(r.netMi) + " a mile net.");
+  startTimer();
 }
 function stat(k, v, c){ return '<div class="stat"><div class="k">' + k + '</div><div class="v ' + c + '">' + v + '</div></div>'; }
 function copyGrade(){
@@ -314,6 +366,49 @@ function fallbackCopy(t, msg){
   document.body.appendChild(ta); ta.select();
   try{ document.execCommand("copy"); alert(msg); }catch(e){ alert("Copy failed — long-press the result instead."); }
   document.body.removeChild(ta);
+}
+
+/* ---------- voice verdict + 40s decision timer ---------- */
+let timerInt = null;
+function speakVerdict(text){
+  try{
+    if(!document.getElementById("voiceOn").checked) return;
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.05;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function startTimer(){
+  const bar = document.getElementById("timerBar"), fill = document.getElementById("timerFill"),
+        txt = document.getElementById("timerText");
+  bar.style.display = "block"; txt.style.display = "block";
+  let left = 40;
+  fill.style.background = "var(--green)"; fill.style.width = "100%";
+  txt.textContent = "DECISION WINDOW: 40s — verdict's in, your call in Dasher";
+  if(timerInt) clearInterval(timerInt);
+  timerInt = setInterval(() => {
+    left--;
+    fill.style.width = Math.max(0, left / 40 * 100) + "%";
+    if(left <= 10) fill.style.background = "var(--red)";
+    txt.textContent = left > 0 ? ("DECISION WINDOW: " + left + "s — verdict's in, your call in Dasher") : "WINDOW CLOSED — if it expired, let it go. The next LOCK IN is coming.";
+    if(left <= 0) clearInterval(timerInt);
+  }, 1000);
+}
+/* ---------- shift pace ---------- */
+function calcPace(){
+  const e = num(document.getElementById("wkEarn").value, NaN),
+        h = num(document.getElementById("wkHrs").value, NaN),
+        g = num(document.getElementById("wkGoal").value, 0);
+  const out = document.getElementById("paceOut");
+  if(!isFinite(e) || !isFinite(h) || h <= 0){ out.innerHTML = '<p class="fine">Enter this week\'s earnings and active hours.</p>'; return; }
+  const pace = e / h, pct = g > 0 ? Math.min(100, e / g * 100) : 0;
+  const bench = 45.12;
+  out.innerHTML = '<div class="pacebar"><div class="pacefill" style="width:' + pct + '%"></div></div>' +
+    '<p class="fine"><b style="color:var(--text);font-size:16px;">' + money(pace) + ' / active hr</b> · ' + money(e) + (g > 0 ? ' of ' + money(g) + ' goal (' + pct.toFixed(0) + '%)' : '') +
+    '<br>Method 101 benchmark: $45.12/active hr (Chicago, Platinum, cherry-picked). ' +
+    (pace >= bench ? 'You\'re at or above that pace — in your market. That\'s the real flex.' : 'Gap: ' + money(bench - pace) + '/hr. That gap is market + offer selection, not a secret app — tighten the SKIP discipline first.') + '</p>';
 }
 
 /* ---------- history ---------- */
